@@ -1,20 +1,26 @@
-<h2>Nossos Produtos</h2>
-<!-- Demonstrando o ngOnDestroy -->
-@if (selectedProduct) {
-  <button class="btn btn-sm btn-outline-danger" (click)="clearSelection()">
-    Esconder
-  </button>
-}
+<div class="row">
+  <div class="col-lg-4">
+    <h2>Nossos Produtos</h2>
+    <div class="list-group">
+      @for (product of products; track product.id) {
+        <button 
+          type="button" 
+          class="list-group-item list-group-item-action"
+          [class.active]="product === selectedProduct"
+          (click)="selectProduct(product)">
+          {{ product.name }}
+        </button>
+      }
+    </div>
+  </div>
 
-<!-- Demonstrando a listagem de produtos -->
-<div>
-  @for (product of products; track product.id) {
-    <button (click)="selectProduct(product)">{{ product.name }}</button>
-  }
+  <div class="col-lg-8">
+    @if (selectedProduct) {
+      <app-product-detail [product]="selectedProduct"></app-product-detail>
+    } @else {
+      <div class="alert alert-info mt-4">
+        Selecione um produto da lista para ver os detalhes.
+      </div>
+    }
+  </div>
 </div>
-
-<hr>
-
-@if (selectedProduct) {
-  <app-product-detail [product]="selectedProduct"></app-product-detail>
-}
