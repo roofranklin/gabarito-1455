@@ -2,25 +2,17 @@
   <div class="col-lg-4">
     <h2>Nossos Produtos</h2>
     <div class="list-group">
-      @for (product of products; track product.id) {
-        <button 
-          type="button" 
-          class="list-group-item list-group-item-action"
-          [class.active]="product === selectedProduct"
-          (click)="selectProduct(product)">
-          {{ product.name }}
-        </button>
+      @for (product of products(); track product.id) {
+        <a
+          [routerLink]="['/product', product.id]"
+          class="list-group-item list-group-item-action">
+          {{ product.title }}
+        </a>
       }
     </div>
   </div>
 
   <div class="col-lg-8">
-    @if (selectedProduct) {
-      <app-product-detail [product]="selectedProduct"></app-product-detail>
-    } @else {
-      <div class="alert alert-info mt-4">
-        Selecione um produto da lista para ver os detalhes.
-      </div>
-    }
+    <router-outlet></router-outlet>
   </div>
 </div>
