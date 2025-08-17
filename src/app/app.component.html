@@ -3,8 +3,13 @@
     <h1>{{ title }}</h1>
   </header>
 
+  <nav class="mb-4">
+    <a routerLink="/" class="btn btn-primary me-2">Home</a>
+    <a routerLink="/sobre" class="btn btn-secondary">Sobre</a>
+  </nav>
+
   <main>
-    <app-product-list></app-product-list>
+    <router-outlet></router-outlet>
   </main>
 
   <footer class="text-center text-muted mt-5">
