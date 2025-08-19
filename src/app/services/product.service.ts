@@ -1,38 +1,22 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { Product } from '../interfaces/product.interface';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProductService {
+  private http = inject(HttpClient);
+  private apiUrl = 'https://fakestoreapi.com/products';
 
-  constructor() { }
+  // Retorna um Observable com a lista de todos os produtos
+  getProducts(): Observable<Product[]> {
+    return this.http.get<Product[]>(this.apiUrl);
+  }
 
-  getProducts() {
-    return [
-      {
-        id: 1,
-        name: 'Produto 1',
-        description: 'Descrição do Produto 1',
-        price: 100,
-        launchDate: new Date('2023-01-15'),
-        available: true
-      },
-      {
-        id: 2,
-        name: 'Produto 2',
-        description: 'Descrição do Produto 2',
-        price: 250.50,
-        launchDate: new Date('2023-03-20'),
-        available: false
-      },
-      {
-        id: 3,
-        name: 'Produto 3',
-        description: 'Descrição do Produto 3',
-        price: 89.99,
-        launchDate: new Date('2023-05-10'),
-        available: true
-      }
-    ];
+  // Retorna um Observable com um único produto pelo ID
+  getProductById(id: number): Observable<Product> {
+    return this.http.get<Product>(`${this.apiUrl}/${id}`);
   }
 }

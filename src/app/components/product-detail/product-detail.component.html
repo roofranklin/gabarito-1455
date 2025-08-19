@@ -1,15 +1,12 @@
 <div class="card mt-4">
   <div class="card-body">
     <h3 class="card-title">
-      {{ product.name | uppercase }}
+      {{ product()?.title | uppercase }}
     </h3>
-    <p class="card-text">{{ product.description }}</p>
-    <p class="card-text">{{ product.available | availability }}</p>
-    <p class="card-text">
-      <strong>Lancamento:</strong> {{ product.launchDate | date:'dd/MM/yyyy' }}       
-    </p>
+    <img [src]="product()?.image" alt="{{ product()?.title }}" width="150">
+    <p class="card-text">{{ product()?.description }}</p>
   </div>
 </div>
 <div class="card-footer">
-  <strong>Preço:</strong> R$ {{ product.price | currency:'BRL' }}
+  <strong>Preço:</strong> R$ {{ product()?.price | currency:'BRL' }}
 </div>
