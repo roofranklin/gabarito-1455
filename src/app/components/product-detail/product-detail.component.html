@@ -5,8 +5,11 @@
     </h3>
     <img [src]="product()?.image" alt="{{ product()?.title }}" width="150">
     <p class="card-text">{{ product()?.description }}</p>
+    <p><strong>Preço:</strong>{{ product()?.price | currency:'BRL' }}</p>
   </div>
 </div>
 <div class="card-footer">
-  <strong>Preço:</strong> R$ {{ product()?.price | currency:'BRL' }}
+  <button class="btn btn-primary" (click)="addToCart()">
+    Adicionar ao Carrinho
+  </button>
 </div>

@@ -5,6 +5,9 @@ import { map, switchMap } from 'rxjs';
 import { ProductService } from '../../services/product.service';
 import { CurrencyPipe, UpperCasePipe } from '@angular/common';
 
+import { Store } from '@ngrx/store';
+import * as CartActions from '../../store/cart.actions';
+
 @Component({
   selector: 'app-product-detail',
   standalone: true,
@@ -15,6 +18,7 @@ import { CurrencyPipe, UpperCasePipe } from '@angular/common';
 export class ProductDetailComponent {
   private route = inject(ActivatedRoute);
   private productService = inject(ProductService);
+  private store = inject(Store);
 
   public product = toSignal(
     this.route.params.pipe(
@@ -22,4 +26,9 @@ export class ProductDetailComponent {
       switchMap(id => this.productService.getProductById(id))
     )
   );
+
+  addToCart() {
+  this.store.dispatch(CartActions.addProductToCart({ product: this.product }));
+   console.log('Produto adicionado ao carrinho!');
+  }
 }
