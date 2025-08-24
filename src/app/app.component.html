@@ -10,7 +10,14 @@
   </nav>
 
   <main>
-    <router-outlet></router-outlet>
+    <div class="row mb-4">
+      <div class="col-md-8">
+       <router-outlet></router-outlet>
+      </div>
+      <div class="col-md-4">
+        <app-checkout></app-checkout>
+      </div>
+    </div>
   </main>
 
   <footer class="text-center text-muted mt-5">
